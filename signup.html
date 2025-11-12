@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up - MySpotify</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Create Account</h2>
+    <div id="msg"></div>
+    <input id="username" placeholder="Username" />
+    <input id="password" type="password" placeholder="Password" />
+    <input id="password2" type="password" placeholder="Confirm Password" />
+    <button id="signupBtn">Sign Up</button>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem("myspotify_users") || "{}"); }
+      catch { return {}; }
+    }
+    function saveUsers(users) {
+      localStorage.setItem("myspotify_users", JSON.stringify(users));
+    }
+    function showMsg(t, ok=false) {
+      const m = document.getElementById("msg");
+      m.textContent = t;
+      m.style.color = ok ? "#1db954" : "#ff6b6b";
+    }
+
+    document.getElementById("signupBtn").addEventListener("click", () => {
+      const u = document.getElementById("username").value.trim();
+      const p1 = document.getElementById("password").value;
+      const p2 = document.getElementById("password2").value;
+
+      if (!u || !p1 || !p2) return showMsg("Fill all fields");
+      if (p1 !== p2) return showMsg("Passwords do not match");
+
+      const users = loadUsers();
+      if (users[u]) return showMsg("Username already exists");
+
+      users[u] = { password: p1 };
+      saveUsers(users);
+      showMsg("Account created! Redirecting…", true);
+      setTimeout(() => window.location.href = "login.html", 800);
+    });
+  </script>
+</body>
+</html>

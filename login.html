@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - MySpotify</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Login</h2>
+    <div id="msg"></div>
+    <input id="username" placeholder="Username" />
+    <input id="password" type="password" placeholder="Password" />
+    <button id="loginBtn">Login</button>
+    <p>Don’t have an account? <a href="signup.html">Sign Up</a></p>
+  </div>
+
+  <script>
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem("myspotify_users") || "{}"); }
+      catch { return {}; }
+    }
+
+    function showMsg(t, ok=false) {
+      const m = document.getElementById("msg");
+      m.textContent = t;
+      m.style.color = ok ? "#1db954" : "#ff6b6b";
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value;
+      const users = loadUsers();
+      const rec = users[u];
+
+      if (!u || !p) return showMsg("Fill all fields");
+      if (!rec) return showMsg("User not found");
+      if (rec.password !== p) return showMsg("Wrong password");
+
+      sessionStorage.setItem("myspotify_logged_in", u);
+      showMsg("Login success! Redirecting…", true);
+      setTimeout(() => window.location.href = "index.html", 800);
+    });
+  </script>
+</body>
+</html>
